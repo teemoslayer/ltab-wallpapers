@@ -8,6 +8,10 @@
       "description": "晨雾沿茶垄缓缓流过，近处枝叶轻摆，白鹭从山脊上方掠过。",
       "file": "media/tea-terraces-dawn-v8.mp4",
       "poster": "media/tea-terraces-dawn-v8.webp",
+      "preview": {
+        "file": "media/tea-terraces-dawn-v8-preview-720p.mp4",
+        "bytes": 453329
+      },
       "width": 2560,
       "height": 1440,
       "fps": 30,

@@ -24,7 +24,7 @@ function assetUrl(path) {
 }
 
 function loadItem(item) {
-  const { id, title, description, file, poster, width, height, fps, seconds, bytes } = item
+  const { id, title, description, file, poster, preview, width, height, fps, seconds, bytes } = item
   if (
     typeof id !== 'string' || !id || typeof title !== 'string' || !title ||
     typeof description !== 'string' ||
@@ -32,10 +32,14 @@ function loadItem(item) {
   ) {
     throw new Error('壁纸清单格式无效')
   }
+  if (preview !== undefined && (!Number.isSafeInteger(preview?.bytes) || preview.bytes <= 0)) {
+    throw new Error('预览文件大小无效')
+  }
   return {
     id, title, description, bytes,
     file: assetUrl(file),
     poster: assetUrl(poster),
+    preview: preview && { file: assetUrl(preview.file), bytes: preview.bytes },
     resolution: width + ' × ' + height,
     fps: fps + ' fps',
     duration: seconds + ' 秒',
@@ -59,8 +63,8 @@ function setPreviewProgress(received, total) {
   previewPercent.textContent = percent + '%'
 }
 
-async function downloadPreview(item, signal) {
-  const response = await fetch(item.file, { signal })
+async function downloadPreview(source, signal) {
+  const response = await fetch(source.file, { signal })
   if (!response.ok || !response.body) throw new Error('无法下载预览')
 
   const reader = response.body.getReader()
@@ -71,17 +75,17 @@ async function downloadPreview(item, signal) {
       const { done, value } = await reader.read()
       if (done) break
       received += value.byteLength
-      if (received > item.bytes) {
+      if (received > source.bytes) {
         await reader.cancel()
         throw new Error('预览文件大小与清单不符')
       }
       chunks.push(value)
-      if (!signal.aborted) setPreviewProgress(received, item.bytes)
+      if (!signal.aborted) setPreviewProgress(received, source.bytes)
     }
   } finally {
     reader.releaseLock()
   }
-  if (received !== item.bytes) throw new Error('预览文件下载不完整')
+  if (received !== source.bytes) throw new Error('预览文件下载不完整')
   return new Blob(chunks, { type: 'video/mp4' })
 }
 
@@ -102,22 +106,23 @@ function releasePreview() {
 async function openPreview(item, button) {
   if (dialog.open) return
   if (previewSession) releasePreview()
+  const source = item.preview ?? item
   const session = { button, controller: new AbortController(), objectUrl: null }
   previewSession = session
   dialog.querySelector('h2').textContent = item.title
   setDownload(dialog.querySelector('a'), item)
   previewError.hidden = true
-  setPreviewProgress(0, item.bytes)
+  setPreviewProgress(0, source.bytes)
   previewLoading.hidden = false
   video.poster = item.poster.href
   dialog.showModal()
 
   try {
-    const blob = lastPreview?.url === item.file.href
+    const blob = lastPreview?.url === source.file.href
       ? lastPreview.blob
-      : await downloadPreview(item, session.controller.signal)
+      : await downloadPreview(source, session.controller.signal)
     if (previewSession !== session || !dialog.open) return
-    lastPreview = { url: item.file.href, blob }
+    lastPreview = { url: source.file.href, blob }
     session.objectUrl = URL.createObjectURL(blob)
     video.src = session.objectUrl
     video.controls = true
