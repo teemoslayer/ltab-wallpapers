@@ -88,7 +88,14 @@
       <h2 id="preview-title"></h2>
       <button type="button" class="dialog-close" aria-label="关闭预览">×</button>
     </div>
-    <video controls loop muted playsinline preload="none" aria-label="动态壁纸预览"></video>
+    <div class="preview-stage">
+      <video loop muted playsinline preload="none" aria-label="动态壁纸预览"></video>
+      <div class="preview-loading" hidden>
+        <p role="status">正在缓冲原片，下载完成后播放</p>
+        <progress max="100" value="0" aria-label="预览下载进度"></progress>
+        <span class="preview-percent" aria-hidden="true">0%</span>
+      </div>
+    </div>
     <p class="preview-error" role="status" hidden>视频暂时无法播放。你可以下载原片后播放。</p>
     <div class="dialog-footer"><a class="button button-primary" download>下载原片</a></div>
   </dialog>

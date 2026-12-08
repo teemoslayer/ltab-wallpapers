@@ -6,6 +6,9 @@ const card = document.querySelector('#wallpaper-card')
 const dialog = document.querySelector('.preview-dialog')
 const video = dialog.querySelector('video')
 const previewError = dialog.querySelector('.preview-error')
+const previewLoading = dialog.querySelector('.preview-loading')
+const previewProgress = previewLoading.querySelector('progress')
+const previewPercent = previewLoading.querySelector('.preview-percent')
 const catalogUrl = new URL('./catalog.json', import.meta.url)
 
 function assetUrl(path) {
@@ -30,7 +33,7 @@ function loadItem(item) {
     throw new Error('壁纸清单格式无效')
   }
   return {
-    id, title, description,
+    id, title, description, bytes,
     file: assetUrl(file),
     poster: assetUrl(poster),
     resolution: width + ' × ' + height,
@@ -46,18 +49,86 @@ function setDownload(link, item) {
   link.setAttribute('aria-label', '下载' + item.title + '原片')
 }
 
-let lastPreviewButton = null
+let previewSession = null
+let lastPreview = null
 
-function openPreview(item, button) {
-  lastPreviewButton = button
+function setPreviewProgress(received, total) {
+  const percent = Math.min(100, Math.floor(received / total * 100))
+  if (previewProgress.value === percent) return
+  previewProgress.value = percent
+  previewPercent.textContent = percent + '%'
+}
+
+async function downloadPreview(item, signal) {
+  const response = await fetch(item.file, { signal })
+  if (!response.ok || !response.body) throw new Error('无法下载预览')
+
+  const reader = response.body.getReader()
+  const chunks = []
+  let received = 0
+  try {
+    for (;;) {
+      const { done, value } = await reader.read()
+      if (done) break
+      received += value.byteLength
+      if (received > item.bytes) {
+        await reader.cancel()
+        throw new Error('预览文件大小与清单不符')
+      }
+      chunks.push(value)
+      if (!signal.aborted) setPreviewProgress(received, item.bytes)
+    }
+  } finally {
+    reader.releaseLock()
+  }
+  if (received !== item.bytes) throw new Error('预览文件下载不完整')
+  return new Blob(chunks, { type: 'video/mp4' })
+}
+
+function releasePreview() {
+  const session = previewSession
+  previewSession = null
+  session?.controller.abort()
+  video.pause()
+  video.controls = false
+  video.removeAttribute('src')
+  video.removeAttribute('poster')
+  video.load()
+  if (session?.objectUrl) URL.revokeObjectURL(session.objectUrl)
+  previewLoading.hidden = true
+  return session?.button
+}
+
+async function openPreview(item, button) {
+  if (dialog.open) return
+  if (previewSession) releasePreview()
+  const session = { button, controller: new AbortController(), objectUrl: null }
+  previewSession = session
   dialog.querySelector('h2').textContent = item.title
   setDownload(dialog.querySelector('a'), item)
   previewError.hidden = true
+  setPreviewProgress(0, item.bytes)
+  previewLoading.hidden = false
   video.poster = item.poster.href
-  video.src = item.file.href
   dialog.showModal()
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    video.play().catch(() => {})
+
+  try {
+    const blob = lastPreview?.url === item.file.href
+      ? lastPreview.blob
+      : await downloadPreview(item, session.controller.signal)
+    if (previewSession !== session || !dialog.open) return
+    lastPreview = { url: item.file.href, blob }
+    session.objectUrl = URL.createObjectURL(blob)
+    video.src = session.objectUrl
+    video.controls = true
+    previewLoading.hidden = true
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      video.play().catch(() => {})
+    }
+  } catch {
+    if (previewSession !== session || !dialog.open) return
+    previewLoading.hidden = true
+    previewError.hidden = false
   }
 }
 
@@ -73,14 +144,12 @@ dialog.addEventListener('click', event => {
   }
 })
 dialog.addEventListener('close', () => {
-  video.pause()
-  video.removeAttribute('src')
-  video.removeAttribute('poster')
-  video.load()
-  lastPreviewButton?.focus()
+  if (!dialog.open) releasePreview()?.focus()
 })
 video.addEventListener('error', () => {
-  if (dialog.open) previewError.hidden = false
+  if (!dialog.open || video.src !== previewSession?.objectUrl) return
+  lastPreview = null
+  previewError.hidden = false
 })
 
 function renderFeature(item) {
