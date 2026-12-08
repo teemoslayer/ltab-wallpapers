@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "featured": "tea-terraces-dawn-v8",
+  "wallpapers": [
+    {
+      "id": "tea-terraces-dawn-v8",
+      "title": "茶山晨雾",
+      "description": "晨雾沿茶垄缓缓流过，近处枝叶轻摆，白鹭从山脊上方掠过。",
+      "file": "media/tea-terraces-dawn-v8.mp4",
+      "poster": "media/tea-terraces-dawn-v8.webp",
+      "width": 2560,
+      "height": 1440,
+      "fps": 30,
+      "seconds": 9,
+      "bytes": 4514296,
+      "sha256": "e45d03e164ddd543a769c3b2cf14ec4b8e60fe3010d770dcde6c158319a1a3eb",
+      "mime": "video/mp4",
+      "codec": "H.264",
+      "audio": false
+    }
+  ]
+}
+

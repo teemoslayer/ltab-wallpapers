@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1511">
+  <meta name="description" content="L-Tab 原创动态壁纸集。预览作品，下载原画，用作浏览器新标签页背景。">
+  <title>L-Tab 壁纸集</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./gallery.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到内容</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./" aria-label="L-Tab 壁纸集首页">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>L-Tab <strong>壁纸集</strong></span>
+      </a>
+      <nav aria-label="主导航">
+        <a href="#gallery">壁纸集</a>
+        <a href="#use">使用方法</a>
+      </nav>
+      <a href="https://microsoftedge.microsoft.com/addons/detail/lcemdmbnogfeeicnpfcchblnolfopmkc" class="project-link">获取 L-Tab</a>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <p id="catalog-status" class="catalog-status" role="status">正在加载壁纸…</p>
+    <section class="feature" aria-labelledby="feature-title" id="feature" hidden>
+      <img class="feature-image" data-feature="poster" alt="" width="1920" height="1080" fetchpriority="high">
+      <div class="feature-content">
+        <p class="feature-type"><span aria-hidden="true"></span>动态壁纸</p>
+        <h1 id="feature-title" data-feature="title"></h1>
+        <p class="feature-description" data-feature="description"></p>
+        <div class="feature-actions">
+          <a class="button button-primary" data-feature="download" download>下载原片</a>
+          <button class="button button-secondary" type="button" data-feature="preview"><span class="play-mark" aria-hidden="true"></span>播放预览</button>
+        </div>
+        <dl class="feature-specs">
+          <div><dt>分辨率</dt><dd data-feature="resolution"></dd></div>
+          <div><dt>帧率</dt><dd data-feature="fps"></dd></div>
+          <div><dt>时长</dt><dd data-feature="duration"></dd></div>
+          <div><dt>文件</dt><dd data-feature="fileInfo"></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="lower-layout">
+      <section id="gallery" aria-labelledby="gallery-title">
+        <div class="section-header">
+          <h2 id="gallery-title">全部壁纸</h2>
+          <span id="wallpaper-count" class="count" hidden></span>
+        </div>
+        <div id="wallpaper-list" class="wallpaper-list"></div>
+        <noscript><p>启用 JavaScript 即可浏览壁纸和播放预览。</p></noscript>
+      </section>
+      <aside class="usage" id="use" aria-labelledby="use-title">
+        <h2 id="use-title">在 L-Tab 使用</h2>
+        <ol>
+          <li>下载壁纸原片。</li>
+          <li>在新标签页打开「设置」，进入「壁纸」。</li>
+          <li>选择「本地上传」，导入 MP4。</li>
+        </ol>
+        <p>视频会静音循环播放。导入后，离线也能使用。</p>
+      </aside>
+    </div>
+  </main>
+  <footer class="shell site-footer">
+    <span>L-Tab 壁纸集</span>
+    <a href="./catalog.json">壁纸清单 JSON</a>
+  </footer>
+
+  <template id="wallpaper-card">
+    <article class="wallpaper-card">
+      <button class="card-preview" type="button">
+        <img alt="" loading="lazy" decoding="async" width="1920" height="1080">
+        <span class="card-play" aria-hidden="true"><span class="play-mark"></span></span>
+      </button>
+      <div class="card-content">
+        <h3></h3>
+        <p class="card-meta"></p>
+        <a class="card-download" download>下载原片</a>
+      </div>
+    </article>
+  </template>
+  <dialog class="preview-dialog" aria-labelledby="preview-title">
+    <div class="dialog-header">
+      <h2 id="preview-title"></h2>
+      <button type="button" class="dialog-close" aria-label="关闭预览">×</button>
+    </div>
+    <video controls loop muted playsinline preload="none" aria-label="动态壁纸预览"></video>
+    <p class="preview-error" role="status" hidden>视频暂时无法播放。你可以下载原片后播放。</p>
+    <div class="dialog-footer"><a class="button button-primary" download>下载原片</a></div>
+  </dialog>
+</body>
+</html>
+
