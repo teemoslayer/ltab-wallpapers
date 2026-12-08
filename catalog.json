@@ -1,7 +1,27 @@
 {
   "schemaVersion": 1,
-  "featured": "mountain-lake-rain-night-v2",
+  "featured": "blue-hour-lighthouse-v1",
   "wallpapers": [
+    {
+      "id": "blue-hour-lighthouse-v1",
+      "title": "暮蓝灯塔",
+      "description": "蓝调暮色笼罩海岸孤崖，灯塔暖光在海雾间缓缓旋转扫过，松枝与逆光金芒随夜风轻摇，海面碎金微漾。",
+      "file": "media/blue-hour-lighthouse-v1.mp4",
+      "poster": "media/blue-hour-lighthouse-v1.webp",
+      "preview": {
+        "file": "media/blue-hour-lighthouse-v1-preview-720p.mp4",
+        "bytes": 532445
+      },
+      "width": 2560,
+      "height": 1440,
+      "fps": 30,
+      "seconds": 9,
+      "bytes": 3463665,
+      "sha256": "60a60ba4c1d46203fde0187463c1022e894df9daef7d7357f8f2b841d65b7db7",
+      "mime": "video/mp4",
+      "codec": "H.264",
+      "audio": false
+    },
     {
       "id": "mountain-lake-rain-night-v2",
       "title": "深山幽湖雨夜",
