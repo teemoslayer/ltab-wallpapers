@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#0d1511">
   <meta name="description" content="L-Tab 原创动态壁纸集。预览作品，下载原画，用作浏览器新标签页背景。">
   <title>L-Tab 壁纸集</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./gallery.js"></script>
+  <link rel="stylesheet" href="./style.css?v=buffered-preview">
+  <script type="module" src="./gallery.js?v=buffered-preview"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到内容</a>
@@ -88,7 +88,14 @@
       <h2 id="preview-title"></h2>
       <button type="button" class="dialog-close" aria-label="关闭预览">×</button>
     </div>
-    <video controls loop muted playsinline preload="none" aria-label="动态壁纸预览"></video>
+    <div class="preview-stage">
+      <video loop muted playsinline preload="none" aria-label="动态壁纸预览"></video>
+      <div class="preview-loading" hidden>
+        <p role="status">正在缓冲原片，下载完成后播放</p>
+        <progress max="100" value="0" aria-label="预览下载进度"></progress>
+        <span class="preview-percent" aria-hidden="true">0%</span>
+      </div>
+    </div>
     <p class="preview-error" role="status" hidden>视频暂时无法播放。你可以下载原片后播放。</p>
     <div class="dialog-footer"><a class="button button-primary" download>下载原片</a></div>
   </dialog>
