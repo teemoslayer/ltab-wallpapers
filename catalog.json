@@ -1,23 +1,23 @@
 {
   "schemaVersion": 1,
-  "featured": "blue-hour-lighthouse-v1",
+  "featured": "blue-hour-lighthouse-v2",
   "wallpapers": [
     {
-      "id": "blue-hour-lighthouse-v1",
+      "id": "blue-hour-lighthouse-v2",
       "title": "暮蓝灯塔",
-      "description": "蓝调暮色笼罩海岸孤崖，灯塔暖光在海雾间缓缓旋转扫过，松枝与逆光金芒随夜风轻摇，海面碎金微漾。",
-      "file": "media/blue-hour-lighthouse-v1.mp4",
-      "poster": "media/blue-hour-lighthouse-v1.webp",
+      "description": "蓝调暮色笼罩海岸孤崖，灯塔暖光在海雾间缓缓旋转扫过，松枝、整片海岸草坡与逆光金芒随海风舒展轻摇，海面碎金微漾。",
+      "file": "media/blue-hour-lighthouse-v2.mp4",
+      "poster": "media/blue-hour-lighthouse-v2.webp",
       "preview": {
-        "file": "media/blue-hour-lighthouse-v1-preview-720p.mp4",
-        "bytes": 532445
+        "file": "media/blue-hour-lighthouse-v2-preview-720p.mp4",
+        "bytes": 569140
       },
       "width": 2560,
       "height": 1440,
       "fps": 30,
       "seconds": 9,
-      "bytes": 3463665,
-      "sha256": "60a60ba4c1d46203fde0187463c1022e894df9daef7d7357f8f2b841d65b7db7",
+      "bytes": 3363283,
+      "sha256": "a7c603215f7e8fcb371d7ccd95c83d17b7d929589f658df449b012ff6c0888ff",
       "mime": "video/mp4",
       "codec": "H.264",
       "audio": false
