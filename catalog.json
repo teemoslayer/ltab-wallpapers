@@ -1,7 +1,27 @@
 {
   "schemaVersion": 1,
-  "featured": "tea-terraces-dawn-v8",
+  "featured": "mountain-lake-rain-night-v2",
   "wallpapers": [
+    {
+      "id": "mountain-lake-rain-night-v2",
+      "title": "深山幽湖雨夜",
+      "description": "厚重雨云缓慢翻涌，四层细雨斜织而下，满湖波澜涟漪与林间木屋炉火炊烟交织，偶有远山闷雷微闪。",
+      "file": "media/mountain-lake-rain-night-v2.mp4",
+      "poster": "media/mountain-lake-rain-night-v2.webp",
+      "preview": {
+        "file": "media/mountain-lake-rain-night-v2-preview-720p.mp4",
+        "bytes": 1106704
+      },
+      "width": 2560,
+      "height": 1440,
+      "fps": 30,
+      "seconds": 9,
+      "bytes": 8390692,
+      "sha256": "9b258a2525fa16642d9240f771cbacd96e63852546bfe232b36a86392dffa6dd",
+      "mime": "video/mp4",
+      "codec": "H.264",
+      "audio": false
+    },
     {
       "id": "tea-terraces-dawn-v8",
       "title": "茶山晨雾",
