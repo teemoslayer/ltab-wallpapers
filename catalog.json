@@ -3,6 +3,26 @@
   "featured": "blue-hour-lighthouse-v2",
   "wallpapers": [
     {
+      "id": "alpine-valley-first-light-v1",
+      "title": "雪峰初照",
+      "description": "晨光照亮雪峰，薄云从山脊和冰川河谷间掠过。河面碎光缓缓流动，远处飞鸟横穿群山。",
+      "file": "media/alpine-valley-first-light-v1.mp4",
+      "poster": "media/alpine-valley-first-light-v1.webp",
+      "preview": {
+        "file": "media/alpine-valley-first-light-v1-preview-720p.mp4",
+        "bytes": 493305
+      },
+      "width": 2560,
+      "height": 1440,
+      "fps": 30,
+      "seconds": 9,
+      "bytes": 2634572,
+      "sha256": "89353548bc197bd041f665f70bd0f553d62aa104d5e5e4d34f1eea94a5c13aae",
+      "mime": "video/mp4",
+      "codec": "H.264",
+      "audio": false
+    },
+    {
       "id": "blue-hour-lighthouse-v2",
       "title": "暮蓝灯塔",
       "description": "蓝调暮色笼罩海岸孤崖，灯塔暖光在海雾间缓缓旋转扫过，松枝、整片海岸草坡与逆光金芒随海风舒展轻摇，海面碎金微漾。",
