@@ -3,6 +3,26 @@
   "featured": "blue-hour-lighthouse-v2",
   "wallpapers": [
     {
+      "id": "red-dunes-crescent-v1",
+      "title": "赤砂新月",
+      "description": "靛蓝暮空悬着一弯新月。余晖勾亮铜红沙脊，细沙随风翻过脊线，远处浮尘缓缓掠过。",
+      "file": "media/red-dunes-crescent-v1.mp4",
+      "poster": "media/red-dunes-crescent-v1.webp",
+      "preview": {
+        "file": "media/red-dunes-crescent-v1-preview-720p.mp4",
+        "bytes": 307507
+      },
+      "width": 2560,
+      "height": 1440,
+      "fps": 30,
+      "seconds": 9,
+      "bytes": 2764116,
+      "sha256": "46dc602ba1efe8d3cbeeead98f8cf2a2a31271ae0d3e7fefd808b1a398f4f945",
+      "mime": "video/mp4",
+      "codec": "H.264",
+      "audio": false
+    },
+    {
       "id": "alpine-valley-first-light-v1",
       "title": "雪峰初照",
       "description": "晨光照亮雪峰，薄云从山脊和冰川河谷间掠过。河面碎光缓缓流动，远处飞鸟横穿群山。",
