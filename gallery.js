@@ -281,7 +281,7 @@ function renderCategories() {
     button.type = 'button'
     button.className = 'category-chip'
     button.dataset.category = category
-    button.textContent = category || '全部主题'
+    button.textContent = category || '全部分类'
     button.addEventListener('click', () => {
       activeCategory = category
       filterGallery()
