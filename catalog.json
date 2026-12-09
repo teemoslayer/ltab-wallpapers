@@ -3,6 +3,28 @@
   "featured": "blue-hour-lighthouse-v2",
   "wallpapers": [
     {
+      "id": "guga-after-rain",
+      "title": "雨后看海",
+      "category": "卡通",
+      "tags": ["小咕嘎", "海景", "晚霞", "热可可"],
+      "description": "云和浪缓缓掠过雨后的海面。小咕嘎捧着冒热气的可可，坐在窗边轻轻晃着脑袋。",
+      "file": "media/guga-after-rain.mp4",
+      "poster": "media/guga-after-rain.webp",
+      "preview": {
+        "file": "media/guga-after-rain-preview-720p.mp4",
+        "bytes": 597745
+      },
+      "width": 2560,
+      "height": 1440,
+      "fps": 30,
+      "seconds": 9,
+      "bytes": 2862838,
+      "sha256": "1c401b474ba60da56b61dba2062e7fe4590be0e0a168e7e87d19eb1cf399b1db",
+      "mime": "video/mp4",
+      "codec": "H.264",
+      "audio": false
+    },
+    {
       "id": "red-dunes-crescent-v1",
       "title": "赤砂新月",
       "category": "风景",
