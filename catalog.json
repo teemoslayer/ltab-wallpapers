@@ -5,6 +5,8 @@
     {
       "id": "red-dunes-crescent-v1",
       "title": "赤砂新月",
+      "category": "沙漠",
+      "tags": ["沙丘", "新月", "暮色"],
       "description": "靛蓝暮空悬着一弯新月。余晖勾亮铜红沙脊，细沙随风翻过脊线，远处浮尘缓缓掠过。",
       "file": "media/red-dunes-crescent-v1.mp4",
       "poster": "media/red-dunes-crescent-v1.webp",
@@ -25,6 +27,8 @@
     {
       "id": "alpine-valley-first-light-v1",
       "title": "雪峰初照",
+      "category": "山野",
+      "tags": ["雪山", "河谷", "晨光"],
       "description": "晨光照亮雪峰，薄云从山脊和冰川河谷间掠过。河面碎光缓缓流动，远处飞鸟横穿群山。",
       "file": "media/alpine-valley-first-light-v1.mp4",
       "poster": "media/alpine-valley-first-light-v1.webp",
@@ -45,6 +49,8 @@
     {
       "id": "blue-hour-lighthouse-v2",
       "title": "暮蓝灯塔",
+      "category": "海岸",
+      "tags": ["灯塔", "海风", "暮色"],
       "description": "蓝调暮色笼罩海岸孤崖，灯塔暖光在海雾间缓缓旋转扫过，松枝、整片海岸草坡与逆光金芒随海风舒展轻摇，海面碎金微漾。",
       "file": "media/blue-hour-lighthouse-v2.mp4",
       "poster": "media/blue-hour-lighthouse-v2.webp",
@@ -65,6 +71,8 @@
     {
       "id": "mountain-lake-rain-night-v2",
       "title": "深山幽湖雨夜",
+      "category": "山野",
+      "tags": ["雨夜", "湖泊", "森林"],
       "description": "厚重雨云缓慢翻涌，四层细雨斜织而下，满湖波澜涟漪与林间木屋炉火炊烟交织，偶有远山闷雷微闪。",
       "file": "media/mountain-lake-rain-night-v2.mp4",
       "poster": "media/mountain-lake-rain-night-v2.webp",
@@ -85,6 +93,8 @@
     {
       "id": "tea-terraces-dawn-v8",
       "title": "茶山晨雾",
+      "category": "山野",
+      "tags": ["梯田", "薄雾", "晨光"],
       "description": "晨雾沿茶垄缓缓流过，近处枝叶轻摆，白鹭从山脊上方掠过。",
       "file": "media/tea-terraces-dawn-v8.mp4",
       "poster": "media/tea-terraces-dawn-v8.webp",

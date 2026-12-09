@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#0d1511">
   <meta name="description" content="L-Tab 原创动态壁纸集。预览作品，下载原画，用作浏览器新标签页背景。">
   <title>L-Tab 壁纸集</title>
-  <link rel="stylesheet" href="./style.css?v=buffered-preview">
-  <script type="module" src="./gallery.js?v=lightweight-preview"></script>
+  <link rel="stylesheet" href="./style.css?v=gallery-explore">
+  <script type="module" src="./gallery.js?v=gallery-explore"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到内容</a>
@@ -26,44 +26,68 @@
   </header>
   <main class="shell" id="main">
     <p id="catalog-status" class="catalog-status" role="status">正在加载壁纸…</p>
-    <section class="feature" aria-labelledby="feature-title" id="feature" hidden>
-      <img class="feature-image" data-feature="poster" alt="" width="1920" height="1080" fetchpriority="high">
-      <div class="feature-content">
-        <p class="feature-type"><span aria-hidden="true"></span>动态壁纸</p>
-        <h1 id="feature-title" data-feature="title"></h1>
-        <p class="feature-description" data-feature="description"></p>
-        <div class="feature-actions">
-          <a class="button button-primary" data-feature="download" download>下载原片</a>
-          <button class="button button-secondary" type="button" data-feature="preview"><span class="play-mark" aria-hidden="true"></span>播放预览</button>
+    <section class="showcase" aria-labelledby="feature-title" id="showcase" hidden>
+      <div class="feature" id="feature">
+        <img class="feature-image" data-feature="poster" alt="" width="1920" height="1080" fetchpriority="high">
+        <div class="feature-content">
+          <p class="feature-type"><span aria-hidden="true"></span><span data-feature="category"></span></p>
+          <h1 id="feature-title" data-feature="title"></h1>
+          <p class="feature-description" data-feature="description"></p>
+          <div class="feature-actions">
+            <button class="button button-primary" type="button" data-feature="preview"><span class="play-mark" aria-hidden="true"></span>播放预览</button>
+            <a class="button button-secondary" data-feature="download" download>下载原片</a>
+          </div>
+          <p class="feature-specs" data-feature="specs"></p>
         </div>
-        <dl class="feature-specs">
-          <div><dt>分辨率</dt><dd data-feature="resolution"></dd></div>
-          <div><dt>帧率</dt><dd data-feature="fps"></dd></div>
-          <div><dt>时长</dt><dd data-feature="duration"></dd></div>
-          <div><dt>文件</dt><dd data-feature="fileInfo"></dd></div>
-        </dl>
+      </div>
+      <div class="showcase-controls" role="group" aria-label="切换展台壁纸" data-showcase="controls">
+        <div class="showcase-thumbs" role="group" aria-label="展台缩略图" data-showcase="thumbs"></div>
+        <div class="showcase-nav">
+          <button class="button shuffle-button" type="button" data-showcase="shuffle"><span aria-hidden="true">⤨</span> 随机一张</button>
+          <button class="icon-button" type="button" aria-label="上一张壁纸" data-showcase="previous"><span aria-hidden="true">‹</span></button>
+          <span class="position" data-showcase="position" aria-hidden="true"></span>
+          <button class="icon-button" type="button" aria-label="下一张壁纸" data-showcase="next"><span aria-hidden="true">›</span></button>
+        </div>
+        <p class="visually-hidden" data-showcase="announcement" role="status"></p>
       </div>
     </section>
 
-    <div class="lower-layout">
-      <section id="gallery" aria-labelledby="gallery-title">
+    <section class="gallery" id="gallery" aria-labelledby="gallery-title" hidden>
+      <div class="gallery-header">
         <div class="section-header">
           <h2 id="gallery-title">全部壁纸</h2>
-          <span id="wallpaper-count" class="count" hidden></span>
+          <p id="wallpaper-count" class="count" role="status"></p>
         </div>
-        <div id="wallpaper-list" class="wallpaper-list"></div>
-        <noscript><p>启用 JavaScript 即可浏览壁纸和播放预览。</p></noscript>
-      </section>
-      <aside class="usage" id="use" aria-labelledby="use-title">
+        <label class="search-field">
+          <span class="search-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">搜索壁纸</span>
+          <input type="search" placeholder="搜索壁纸" autocomplete="off" data-gallery="search">
+        </label>
+      </div>
+      <div class="category-list" role="group" aria-label="按主题筛选" data-gallery="categories"></div>
+      <div id="wallpaper-list" class="wallpaper-list"></div>
+      <div class="gallery-empty" data-gallery="empty" hidden>
+        <p>没有找到匹配的壁纸。</p>
+        <button class="button button-secondary" type="button" data-gallery="reset">查看全部壁纸</button>
+      </div>
+      <div class="page-nav" role="group" aria-label="壁纸列表分页" data-gallery="pagination" hidden>
+        <button class="button button-secondary" type="button" data-gallery="previous"><span aria-hidden="true">‹</span> 上一页</button>
+        <p class="position" role="status" data-gallery="position"></p>
+        <button class="button button-secondary" type="button" data-gallery="next">下一页 <span aria-hidden="true">›</span></button>
+      </div>
+    </section>
+    <noscript><p>启用 JavaScript 即可浏览壁纸和播放预览。</p></noscript>
+    <section class="usage" id="use" aria-labelledby="use-title">
+      <div>
         <h2 id="use-title">在 L-Tab 使用</h2>
-        <ol>
-          <li>下载壁纸原片。</li>
-          <li>在新标签页打开「设置」，进入「壁纸」。</li>
-          <li>选择「本地上传」，导入 MP4。</li>
-        </ol>
-        <p>视频会静音循环播放。导入后，离线也能使用。</p>
-      </aside>
-    </div>
+        <p>导入后可离线循环播放。</p>
+      </div>
+      <ol>
+        <li>下载壁纸原片</li>
+        <li>打开「设置 → 壁纸」</li>
+        <li>选择「本地上传」导入 MP4</li>
+      </ol>
+    </section>
   </main>
   <footer class="shell site-footer">
     <span>L-Tab 壁纸集</span>
@@ -77,8 +101,10 @@
         <span class="card-play" aria-hidden="true"><span class="play-mark"></span></span>
       </button>
       <div class="card-content">
-        <h3></h3>
-        <p class="card-meta"></p>
+        <div>
+          <h3></h3>
+          <p class="card-meta"></p>
+        </div>
         <a class="card-download" download>下载原片</a>
       </div>
     </article>
@@ -97,7 +123,14 @@
       </div>
     </div>
     <p class="preview-error" role="status" hidden>视频暂时无法播放。你可以下载原片后播放。</p>
-    <div class="dialog-footer"><a class="button button-primary" download>下载原片</a></div>
+    <div class="dialog-footer">
+      <div class="dialog-navigation" role="group" aria-label="切换预览" hidden>
+        <button class="icon-button" type="button" data-preview="previous" aria-label="预览上一张"><span aria-hidden="true">‹</span></button>
+        <span class="position" data-preview="position"></span>
+        <button class="icon-button" type="button" data-preview="next" aria-label="预览下一张"><span aria-hidden="true">›</span></button>
+      </div>
+      <a class="button button-primary" download>下载原片</a>
+    </div>
   </dialog>
 </body>
 </html>
