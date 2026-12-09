@@ -11,7 +11,8 @@ const previewError = dialog.querySelector('.preview-error')
 const previewLoading = dialog.querySelector('.preview-loading')
 const previewProgress = previewLoading.querySelector('progress')
 const previewPercent = previewLoading.querySelector('.preview-percent')
-const catalogUrl = new URL('./catalog.json', import.meta.url)
+const moduleUrl = new URL(import.meta.url)
+const catalogUrl = new URL('./catalog.json' + moduleUrl.search, moduleUrl)
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 const featureField = key => feature.querySelector('[data-feature="' + key + '"]')
 const showcaseField = key => showcase.querySelector('[data-showcase="' + key + '"]')
@@ -19,6 +20,7 @@ const galleryField = key => gallery.querySelector('[data-gallery="' + key + '"]'
 const previewField = key => dialog.querySelector('[data-preview="' + key + '"]')
 const PAGE_SIZE = 6
 const THUMB_COUNT = 5
+const UNCATEGORIZED = '未分类'
 
 let wallpapers = []
 let featuredIndex = 0
@@ -51,7 +53,7 @@ function loadItem(item) {
   if (preview !== undefined && (!Number.isSafeInteger(preview?.bytes) || preview.bytes <= 0)) {
     throw new Error('预览文件大小无效')
   }
-  const category = typeof item.category === 'string' && item.category.trim() || '未分类'
+  const category = typeof item.category === 'string' && item.category.trim() || UNCATEGORIZED
   const tags = Array.isArray(item.tags) ? item.tags.filter(tag => typeof tag === 'string') : []
   return {
     id, title, description, bytes, category,
@@ -269,7 +271,12 @@ function renderCard(item) {
 }
 
 function renderCategories() {
-  galleryField('categories').replaceChildren(...['', ...categories].map(category => {
+  const categoryList = galleryField('categories')
+  if (categories.length === 1 && categories[0] === UNCATEGORIZED) {
+    categoryList.hidden = true
+    return
+  }
+  categoryList.replaceChildren(...['', ...categories].map(category => {
     const button = document.createElement('button')
     button.type = 'button'
     button.className = 'category-chip'
@@ -316,7 +323,7 @@ function changePage(step) {
 }
 
 try {
-  const response = await fetch(catalogUrl)
+  const response = await fetch(catalogUrl, { cache: 'no-cache' })
   if (!response.ok) throw new Error('壁纸清单加载失败')
   const data = await response.json()
   if (data.schemaVersion !== 1 || !Array.isArray(data.wallpapers)) {
