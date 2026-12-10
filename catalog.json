@@ -3,6 +3,28 @@
   "featured": "blue-hour-lighthouse-v2",
   "wallpapers": [
     {
+      "id": "aurora-meridian-storm",
+      "title": "极光星海 · 极光风暴",
+      "category": "风景",
+      "tags": ["星空", "极光", "雪山", "冰湖"],
+      "description": "青紫极光大幅翻涌，亮波掠过冰湖，成串流星划过群峰上空。",
+      "file": "media/aurora-meridian-storm.mp4",
+      "poster": "media/aurora-meridian-storm.webp",
+      "preview": {
+        "file": "media/aurora-meridian-storm-preview-720p.mp4",
+        "bytes": 1019063
+      },
+      "width": 2560,
+      "height": 1440,
+      "fps": 30,
+      "seconds": 9,
+      "bytes": 7278248,
+      "sha256": "55a283913bc323cb76626723f11b4e3aa7d302070e562998590a1bfd7b45c2a8",
+      "mime": "video/mp4",
+      "codec": "H.264",
+      "audio": false
+    },
+    {
       "id": "cloud-garden-twilight-v3",
       "title": "云上花房",
       "category": "卡通",
