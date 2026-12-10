@@ -3,6 +3,28 @@
   "featured": "blue-hour-lighthouse-v2",
   "wallpapers": [
     {
+      "id": "cloud-garden-twilight-v3",
+      "title": "云上花房",
+      "category": "卡通",
+      "tags": ["浮岛", "云海", "小兔", "花房", "黄昏", "萤火虫"],
+      "description": "蓝紫云海托着一座暖灯花房。小兔轻轻抖耳，花叶在风里摆动，萤火虫沿石径掠过，水流从浮岛垂落。",
+      "file": "media/cloud-garden-twilight-v3.mp4",
+      "poster": "media/cloud-garden-twilight-v3.webp",
+      "preview": {
+        "file": "media/cloud-garden-twilight-v3-preview-720p.mp4",
+        "bytes": 408037
+      },
+      "width": 2560,
+      "height": 1440,
+      "fps": 30,
+      "seconds": 9,
+      "bytes": 2287720,
+      "sha256": "9222036fda11a440c182425af53d7dd46a8841e2d35a74cbec0b30c581d8d074",
+      "mime": "video/mp4",
+      "codec": "H.264",
+      "audio": false
+    },
+    {
       "id": "guga-after-rain",
       "title": "雨后看海",
       "category": "卡通",
