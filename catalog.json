@@ -3,6 +3,28 @@
   "featured": "blue-hour-lighthouse-v2",
   "wallpapers": [
     {
+      "id": "deep-sea-whalesong",
+      "title": "深海鲸歌",
+      "category": "风景",
+      "tags": ["深海", "座头鲸", "水母", "蓝光"],
+      "description": "座头鲸舒展胸鳍，在穿透水面的蓝光中摆尾滑行。四只发光水母在海沟边缘收缩漂游。",
+      "file": "media/deep-sea-whalesong.mp4",
+      "poster": "media/deep-sea-whalesong.webp",
+      "preview": {
+        "file": "media/deep-sea-whalesong-preview-720p.mp4",
+        "bytes": 540593
+      },
+      "width": 2560,
+      "height": 1440,
+      "fps": 30,
+      "seconds": 9,
+      "bytes": 3074706,
+      "sha256": "9750e862b0d90950109b1a0b07112f50fd3d15ae38abf16d65aa6f2d8ff24857",
+      "mime": "video/mp4",
+      "codec": "H.264",
+      "audio": false
+    },
+    {
       "id": "aurora-meridian-storm",
       "title": "极光星海 · 极光风暴",
       "category": "风景",
