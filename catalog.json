@@ -3,28 +3,6 @@
   "featured": "blue-hour-lighthouse-v2",
   "wallpapers": [
     {
-      "id": "thunder-crown",
-      "title": "天穹雷冠",
-      "category": "风景",
-      "tags": ["天空", "雷暴", "闪电", "云海", "日落"],
-      "description": "靛蓝云墙沿天顶翻卷，云间电光渐次亮起。两道银白闪电先后劈进远山雨幕，山脊下映着落日余晖。",
-      "file": "media/thunder-crown.mp4",
-      "poster": "media/thunder-crown.webp",
-      "preview": {
-        "file": "media/thunder-crown-preview-720p.mp4",
-        "bytes": 1497007
-      },
-      "width": 2560,
-      "height": 1440,
-      "fps": 30,
-      "seconds": 9,
-      "bytes": 7037644,
-      "sha256": "3f8d2b5d4e730c046544ad0f6f1cb47205e63861504bd6b694f55fdcd06cb1cd",
-      "mime": "video/mp4",
-      "codec": "H.264",
-      "audio": false
-    },
-    {
       "id": "deep-sea-whalesong",
       "title": "深海鲸歌",
       "category": "风景",
