@@ -3,6 +3,28 @@
   "featured": "blue-hour-lighthouse-v2",
   "wallpapers": [
     {
+      "id": "star-river-sanctuary-v1",
+      "title": "星河秘境",
+      "category": "风景",
+      "tags": ["极光", "银河", "雪山", "湖泊", "流星", "夜景"],
+      "description": "极光越过雪峰，湖面映出一抹青绿。流星划过银河，一缕蓝光从栈道旁飞起，在瀑布前绕了个圈。",
+      "file": "media/star-river-sanctuary-v1.mp4",
+      "poster": "media/star-river-sanctuary-v1.webp",
+      "preview": {
+        "file": "media/star-river-sanctuary-v1-preview-720p.mp4",
+        "bytes": 642067
+      },
+      "width": 2560,
+      "height": 1440,
+      "fps": 30,
+      "seconds": 9,
+      "bytes": 10665925,
+      "sha256": "fbbb9c36b119cb3cd2e525aa3070fa76c0459751f1eb641387a757f624f0a81d",
+      "mime": "video/mp4",
+      "codec": "H.264",
+      "audio": false
+    },
+    {
       "id": "thunder-crown-v3",
       "title": "天穹雷冠",
       "category": "风景",
