@@ -1,7 +1,29 @@
 {
   "schemaVersion": 1,
-  "featured": "blue-hour-lighthouse-v2",
+  "featured": "storm-droste-v4",
   "wallpapers": [
+    {
+      "id": "storm-droste-v4",
+      "title": "风暴杯中船",
+      "category": "创意",
+      "tags": ["风暴", "帆船", "循环", "三渲二", "雷雨", "玻璃杯"],
+      "description": "三桅巨舰在暗夜疯狗浪与超级闪电中劈波斩浪，镜头缓缓拉远，惊涛与巨轮竟缩进船长桌一只透明玻璃杯里，继而穿出宏伟船长室拱廊重返飓风，首尾无缝闭环。",
+      "file": "media/storm-droste-v4.mp4",
+      "poster": "media/storm-droste-v4.webp",
+      "preview": {
+        "file": "media/storm-droste-v4-preview-720p.mp4",
+        "bytes": 5306038
+      },
+      "width": 2560,
+      "height": 1440,
+      "fps": 30,
+      "seconds": 30,
+      "bytes": 23691549,
+      "sha256": "a32a2e900f9d032d447a1ba506f4d291a73d565b36ad466a11e8742d875e3913",
+      "mime": "video/mp4",
+      "codec": "H.264",
+      "audio": false
+    },
     {
       "id": "star-river-sanctuary-v1",
       "title": "星河秘境",
