@@ -1,7 +1,29 @@
 {
   "schemaVersion": 1,
-  "featured": "storm-droste-v4",
+  "featured": "summit-white-dragon-v6",
   "wallpapers": [
+    {
+      "id": "summit-white-dragon-v6",
+      "title": "云巅见龙",
+      "category": "创意",
+      "tags": ["东方龙", "白龙", "雪山", "云海", "山巅", "奇幻", "风景"],
+      "description": "晨光掠过雪峰，白龙从翻涌的云海中探下头来。崖边的行者仰首相望，龙息卷起碎雪，红披风迎风扬起。",
+      "file": "media/summit-white-dragon-v6.mp4",
+      "poster": "media/summit-white-dragon-v6.webp",
+      "preview": {
+        "file": "media/summit-white-dragon-v6-preview-720p.mp4",
+        "bytes": 1865507
+      },
+      "width": 2560,
+      "height": 1440,
+      "fps": 30,
+      "seconds": 9,
+      "bytes": 12779333,
+      "sha256": "5124887378a78f90131c383bfe927bd40305edfb3e83c401a823fd101782ccbc",
+      "mime": "video/mp4",
+      "codec": "H.264",
+      "audio": false
+    },
     {
       "id": "storm-droste-v4",
       "title": "风暴杯中船",
