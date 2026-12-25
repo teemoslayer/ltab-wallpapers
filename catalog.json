@@ -1,7 +1,29 @@
 {
   "schemaVersion": 1,
-  "featured": "summit-white-dragon-v6",
+  "featured": "singularity-mirror-v2",
   "wallpapers": [
+    {
+      "id": "singularity-mirror-v2",
+      "title": "黑洞星穹 · 镜海孤影",
+      "category": "创意",
+      "tags": ["黑洞", "星空", "星盘", "镜海", "剑客", "奇幻", "科幻"],
+      "description": "巨大黑洞在星穹深处缓慢自转，炽金吸积盘与青蓝光子环疾速流涌，三层细密星盘随星芒旋转。孤影剑客立于倒映天光的暗海之中，长披风在宇宙劲风中猎猎翻飞，火星飘散，脚边涟漪层层荡开。",
+      "file": "media/singularity-mirror-v2.mp4",
+      "poster": "media/singularity-mirror-v2.webp",
+      "preview": {
+        "file": "media/singularity-mirror-v2-preview-720p.mp4",
+        "bytes": 2339497
+      },
+      "width": 2560,
+      "height": 1440,
+      "fps": 30,
+      "seconds": 12,
+      "bytes": 10173811,
+      "sha256": "9a8107571e5acee38df552f8161d8a064b1483d76f78303d33b444b670e00a99",
+      "mime": "video/mp4",
+      "codec": "H.264",
+      "audio": false
+    },
     {
       "id": "summit-white-dragon-v6",
       "title": "云巅见龙",
